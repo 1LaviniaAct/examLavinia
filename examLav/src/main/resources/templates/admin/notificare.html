@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Notificări</title>
+</head>
+<body>
+
+<h2>Notificări</h2>
+
+<table border="1">
+    <tr>
+        <th>Dată</th>
+        <th>Nr comandă</th>
+        <th>Mesaj</th>
+        <th>Status vechi</th>
+        <th>Status nou</th>
+    </tr>
+
+    <tr th:each="n : ${notificari}">
+        <td th:text="${n.dataTrimitere}"></td>
+        <td th:text="${n.nrComanda}"></td>
+        <td th:text="${n.mesaj}"></td>
+        <td th:text="${n.statusVechi}"></td>
+        <td th:text="${n.statusNou}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

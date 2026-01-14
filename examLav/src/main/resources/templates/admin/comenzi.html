@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Comenzi - Admin</title>
+</head>
+<body>
+
+<h2>Lista comenzi</h2>
+
+<table border="1">
+    <tr>
+        <th>Nr Comandă</th>
+        <th>Status</th>
+        <th>Data</th>
+        <th>Client</th>
+        <th>Acțiune</th>
+    </tr>
+
+    <tr th:each="c : ${comenzi}">
+        <td th:text="${c.nrComanda}"></td>
+        <td th:text="${c.status}"></td>
+        <td th:text="${c.dataCreare}"></td>
+        <td th:text="${c.clientNume}"></td>
+        <td>
+            <a th:href="@{/admin/comenzi/{id}/edit(id=${c.id})}">Editează</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

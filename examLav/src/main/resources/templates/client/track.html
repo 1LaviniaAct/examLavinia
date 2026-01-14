@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Urmareste comanda</title>
+</head>
+<body>
+<h2>Urmărește comanda</h2>
+
+<form th:action="@{/client/track}" method="post">
+    <label>Număr comandă:</label>
+    <input type="text" name="nrComanda"/>
+    <button type="submit">Caută</button>
+</form>
+
+<p th:if="${error}" th:text="${error}"></p>
+</body>
+</html>

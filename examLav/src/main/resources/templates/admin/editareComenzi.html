@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editare comandă</title>
+</head>
+<body>
+
+<h2>Editare comandă</h2>
+
+<p>Nr comandă: <b th:text="${comanda.nrComanda}"></b></p>
+<p>Status curent: <b th:text="${comanda.statusCurent}"></b></p>
+
+<form th:action="@{/admin/comenzi/{id}/edit(id=${comanda.id})}" method="post">
+    <label>Status nou:</label>
+
+    <select name="statusNou">
+        <option th:each="s : ${comanda.statusuriPosibile}"
+                th:value="${s}"
+                th:text="${s}">
+        </option>
+    </select>
+
+    <button type="submit">Salvează</button>
+</form>
+
+</body>
+</html>
